@@ -30,7 +30,6 @@
       "Bash(kubectl logs:*)",
       "Bash(kubectl exec:*)",
       "Bash(kubectl rollout:*)",
-      "Bash(kubectl delete:*)",
       "Bash(kubectl apply:*)",
       "Bash(kubectl wait:*)",
       "Bash(kubectl run:*)",
@@ -44,10 +43,8 @@
       "Bash(rubocop:*)",
       "Bash(bin/rubocop:*)",
       "Bash(bin/brakeman:*)",
-      "Bash(ruby:*)",
       "Bash(mise:*)",
       "Bash(pnpm:*)",
-      "Bash(node:*)",
       "Bash(ls:*)",
       "Bash(find:*)",
       "Bash(grep:*)",
@@ -60,21 +57,16 @@
       "Bash(pgrep:*)",
       "Bash(pkill:*)",
       "Bash(kill:*)",
-      "Bash(chmod:*)",
       "Bash(echo:*)",
       "Bash(tee:*)",
-      "Bash(xargs:*)",
       "Bash(jq:*)",
       "Bash(curl:*)",
       "Bash(cd:*)",
-      "Bash(bash:*)",
       "Bash(source:*)",
       "Bash(which:*)",
       "Bash(make:*)",
-      "Bash(timeout:*)",
       "Bash(actionlint:*)",
       "Bash(ast-grep:*)",
-      "Bash(python3:*)",
       "Bash(aws ecr get-login-password:*)",
       "WebSearch",
       "WebFetch(domain:github.com)",
@@ -153,6 +145,7 @@
     "ask": [],
     "defaultMode": "auto"
   },
+  "model": "opus",
   "enableAllProjectMcpServers": false,
   "hooks": {
     "PreToolUse": [
@@ -322,6 +315,14 @@
     ]
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
