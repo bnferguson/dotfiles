@@ -7,6 +7,10 @@ approvals_reviewer = "auto_review"
 # Mirror the Claude status line with the closest native Codex fields.
 status_line = ["current-dir", "git-branch", "pull-request-number", "model-with-reasoning", "context-used", "estimated-thread-cost", "branch-changes"]
 status_line_use_colors = true
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 1
 
 [agents]
 max_concurrent_threads_per_session = 8
@@ -71,3 +75,6 @@ enabled = true
 
 [realtime]
 voice = "cove"
+
+[projects."/Users/bnferguson/dev/soffi-main"]
+trust_level = "trusted"
