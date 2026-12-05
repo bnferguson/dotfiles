@@ -18,6 +18,10 @@ class MaintenanceTest(unittest.TestCase):
         self.home = Path(self.temp.name)
         self.repo = self.home / "dotfiles"
         self.repo.mkdir()
+        # These fixtures exercise maintenance ordering, without installing an overlay.
+        overlay = self.repo / "script/link-private-overlay"
+        overlay.parent.mkdir()
+        overlay.write_text("# No private overlay in this disposable repository.\n")
         self.commands = self.home / "commands"
         self.commands.mkdir()
         self.env = {**os.environ, "HOME": str(self.home),
@@ -140,6 +144,24 @@ done''')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertLess(result.stdout.index("mise/install.sh"), result.stdout.index("a-consumer"))
 
+    def test_settings_are_detached_before_agent_installers(self):
+        script = self.copy("script/install")
+        self.copy("script/sync-agent-settings")
+        self.stub("uv", '''test "$*" = "run --no-project --script script/sync-agent-settings" || exit 18
+touch "$HOME/settings-synced"''')
+        self.topic("agent", 'test -f "$HOME/settings-synced" || exit 19')
+        result = self.run_script(script)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_settings_migration_failure_stops_agent_installers(self):
+        script = self.copy("script/install")
+        self.copy("script/sync-agent-settings")
+        self.stub("uv", "exit 7")
+        self.topic("agent", 'touch "$HOME/agent-updated"')
+        result = self.run_script(script)
+        self.assertEqual(result.returncode, 7)
+        self.assertFalse((self.home / "agent-updated").exists())
+
     def debian_setup(self):
         script = self.copy("script/install-debian")
         (self.commands / "mise").unlink()
@@ -216,6 +238,34 @@ printf '#!/bin/sh\\nmkdir -p "$HOME/.local/bin" "$HOME/.cargo/bin"\\nprintf "#!/
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue((self.home / "ran").exists())
         self.assertIn("packages (exit=9)", result.stdout)
+
+    def test_omarchy_sets_the_browser_behind_its_launcher(self):
+        script = self.copy("script/install")
+        (self.commands / "brew").unlink()
+        self.stub("omarchy", "exit 0")
+        self.stub("sudo", "exit 0")
+        self.stub("xdg-settings", '''case "$1" in
+  get)
+    if [ -n "$XDG_CURRENT_DESKTOP" ] || [ -n "$BROWSER" ]; then
+      echo omarchy-browser.desktop
+    elif [ -f "$HOME/browser" ]; then
+      cat "$HOME/browser"
+    fi
+    ;;
+  set)
+    [ -z "$XDG_CURRENT_DESKTOP$BROWSER" ] || exit 4
+    [ "$*" = "set default-web-browser firefox.desktop" ] || exit 5
+    echo firefox.desktop > "$HOME/browser"
+    echo set-browser >> "$HOME/calls"
+    ;;
+esac''')
+        for _ in range(2):
+            result = self.run_script(
+                script, DOTFILES_UNATTENDED="0", XDG_CURRENT_DESKTOP="Hyprland", BROWSER="omarchy-launch-browser",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("packages (exit=0)", result.stdout)
+        self.assertEqual((self.home / "calls").read_text(), "set-browser\n")
 
     def test_maintenance_consolidates_direct_installs_after_topics(self):
         script = self.copy("script/install")
