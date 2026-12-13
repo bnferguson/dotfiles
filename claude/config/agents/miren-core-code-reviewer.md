@@ -51,7 +51,7 @@ Roughly most common first:
 - Printing an error and returning nil instead of returning it up (except deliberate expected-empty/not-configured states).
 - slog error key `"err"` → `"error"`.
 - A function-dispatch registry map in `cli/commands` (dispatch is the explicit `d.Dispatch(...)` sequence; package maps there are value lookups only).
-- `tt := tt` loop-variable rebind in tests (repo is Go 1.25).
+- `tt := tt` loop-variable rebind in tests (Go 1.22+ gives each iteration its own variable; check `go.mod`).
 - `assert` where `require` is needed (before a deref); gomock/mockgen or golden files (hand-write fakes — none exist).
 - Goroutine with no `ctx.Done()` arm / unbounded; `context.WithTimeout`/`WithCancel` without an immediate `defer cancel()`.
 - Lowercase acronyms in *hand-written* identifiers (`url`/`Json` → `URL`/`JSON`).
