@@ -75,6 +75,3 @@ enabled = true
 
 [realtime]
 voice = "cove"
-
-[projects."/Users/bnferguson/dev/soffi-main"]
-trust_level = "trusted"
