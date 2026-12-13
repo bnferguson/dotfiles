@@ -136,15 +136,6 @@
       "installedAt": "2026-10-12T22:11:47.240Z",
       "updatedAt": "2026-10-12T22:11:47.240Z"
     },
-    "git-guardrails-claude-code": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
-      "skillFolderHash": "ceed97af09633b300826d0ca0b1464c527ec9a35",
-      "installedAt": "2026-10-12T22:11:47.240Z",
-      "updatedAt": "2026-10-12T22:11:47.240Z"
-    },
     "loop-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
