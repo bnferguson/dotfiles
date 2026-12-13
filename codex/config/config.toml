@@ -19,17 +19,9 @@ max_concurrent_threads_per_session = 8
 description = "Design non-trivial features and produce detailed implementation plans."
 config_file = "./agents/application-architect.toml"
 
-[agents."docs-fetcher-summarizer"]
-description = "Fetch and summarize current framework and library documentation."
-config_file = "./agents/docs-fetcher-summarizer.toml"
-
 [agents."go-core-code-reviewer"]
 description = "Review changed Go code against Go team standards."
 config_file = "./agents/go-core-code-reviewer.toml"
-
-[agents."meta-agent"]
-description = "Create focused Codex custom-agent definitions."
-config_file = "./agents/meta-agent.toml"
 
 [agents."miren-core-code-reviewer"]
 description = "Review changed Miren Go code for substance and house style."
