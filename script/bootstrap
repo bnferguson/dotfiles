@@ -207,7 +207,6 @@ install_larger_paths () {
   link_file "$DOTFILES_ROOT/claude/config/statusline.sh" "$HOME/.claude/statusline.sh"
   link_file "$DOTFILES_ROOT/claude/config/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
   link_file "$DOTFILES_ROOT/claude/config/style-guide.md" "$HOME/.claude/style-guide.md"
-  link_file "$DOTFILES_ROOT/claude/config/tropes.md" "$HOME/.claude/tropes.md"
   link_file "$DOTFILES_ROOT/claude/config/agents" "$HOME/.claude/agents"
   link_file "$DOTFILES_ROOT/claude/config/hooks" "$HOME/.claude/hooks"
 
@@ -220,7 +219,6 @@ install_larger_paths () {
   mkdir -p "$HOME/.codex"
   link_file "$DOTFILES_ROOT/codex/config/AGENTS.md" "$HOME/.codex/AGENTS.md"
   link_file "$DOTFILES_ROOT/codex/config/style-guide.md" "$HOME/.codex/style-guide.md"
-  link_file "$DOTFILES_ROOT/codex/config/tropes.md" "$HOME/.codex/tropes.md"
   link_file "$DOTFILES_ROOT/codex/config/hooks.json" "$HOME/.codex/hooks.json"
   link_file "$DOTFILES_ROOT/codex/config/hooks" "$HOME/.codex/hooks"
   link_file "$DOTFILES_ROOT/codex/config/agents" "$HOME/.codex/agents"

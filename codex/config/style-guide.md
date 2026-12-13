@@ -51,4 +51,3 @@ When writing prose on Brandon's behalf or in his voice, follow these patterns de
 - Don't strip the personality. A ":D" or "<3" or "✨" in the right context is very him. So is a well-placed expletive.
 - Don't add false certainty. If he would say "I think" or "I'm not sure", say that.
 - Don't write conclusions that restate everything. End when you're done.
-- Consult [`tropes.md`](tropes.md) for the comprehensive list of AI writing patterns to avoid.

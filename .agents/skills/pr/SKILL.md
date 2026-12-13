@@ -3,7 +3,7 @@ name: pr
 description: "Open a Pull Request with an interview process. Use when the user wants to create a PR, open a pull request, or ship changes to a branch."
 ---
 
-# Rule: Opening a Pull Request with Interview
+# Opening a Pull Request with an Interview
 
 ## Arguments
 
@@ -13,17 +13,17 @@ description: "Open a Pull Request with an interview process. Use when the user w
 
 Create a draft pull request with an interview process that captures both the assistant's analysis and the user's own thinking. This ensures the user understands and has reflected on the changes before they go up for review.
 
-## Hard Rules
+## Why the interview
 
-- **You MUST follow every step in the Process section below, in order.** Do not skip, compress, or combine steps.
-- **The interview is mandatory.** Ask each section's question one at a time, wait for the user's response, then move to the next section. Never batch questions or pre-fill the user's answers. The user may choose to skip sections or end the interview early ("ship it", "looks good") — but that's their call, not yours.
-- **Use the correct PR structure.** The description MUST use the section format (Background, Approach, Reviewer notes, Testing plan — or the repo's PR template). Never output a flat, unstructured description.
-- **Use the dual-perspective format** for any section where the user contributed. The `<username> says` / `<assistant> says` format is not optional.
-- The only exception is step 4's trivial-PR shortcut, and even then you must propose it and get explicit confirmation before skipping.
+The interview is how the user reflects on the change before reviewers see it, and their words go into the description next to yours. So:
+
+- Ask about one section at a time and wait for the answer. Batching the questions or pre-filling the user's answers defeats the point.
+- The user decides when to skip. "Skip", "looks good", or "ship it" ends a section or the whole interview. Only offer to skip the interview when the PR is trivial (step 4).
+- Use the section structure (the repo's template, or Background, Approach, Reviewer notes, Testing plan), with the dual-perspective format wherever the user contributed (step 7).
 
 ## Process
 
-1. **Resolve identities and base branch.** Before anything else, determine:
+1. **Resolve identities and base branch.** Determine:
    - The user's GitHub username: run `gh api user --jq .login` (fall back to `git config user.name` if `gh` is unavailable).
    - The assistant's name: use whatever name you identify as (e.g., "Claude"). If unknown, use "Agent".
    - The base branch: use the `base` argument if provided, otherwise detect via `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`.
@@ -42,7 +42,7 @@ Create a draft pull request with an interview process that captures both the ass
 
 4. **Gauge the scope.** Look at what changed. If the PR is trivial (typo fix, version bump, single-line config change, etc.), propose skipping the interview: "This looks straightforward — here's what I'd put up. Want to go through the full interview, or is this good to go?" Let the user decide. For anything non-trivial, proceed with the interview.
 
-5. **Draft a PR title and all sections.** The title should be short (under 72 chars), imperative mood, and scoped to what changed (e.g., "Fix race condition in worker pool shutdown", "Add duti for default editor file associations"). Prepare drafts for each section from the template (or the defaults). Follow the prose rules from `style-guide.md` and `tropes.md` — write in the user's voice, be direct and specific, avoid AI writing patterns.
+5. **Draft a PR title and all sections.** The title should be short (under 72 chars), imperative mood, and scoped to what changed (e.g., "Fix race condition in worker pool shutdown", "Add duti for default editor file associations"). Prepare drafts for each section from the template (or the defaults). Follow `style-guide.md`: write in the user's voice, and be direct and specific.
 
 6. **Interview section by section.** For each section, present your draft and then ask the user for their take. Go through them one at a time. Default interview prompts (adapt to match template section names):
 
