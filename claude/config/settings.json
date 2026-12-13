@@ -1,6 +1,7 @@
 {
   "env": {
-    "ENABLE_TOOL_SEARCH": "true"
+    "ENABLE_TOOL_SEARCH": "true",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "attribution": {
     "commit": "",
@@ -157,20 +158,21 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true,
+    "ruby-lsp@claude-plugins-official": false,
     "ruby-skills@ruby-skills": true,
     "gh-cli@trailofbits": true,
     "ask-questions-if-underspecified@trailofbits": false,
     "differential-review@trailofbits": false,
-    "git-cleanup@trailofbits": true,
+    "git-cleanup@trailofbits": false,
     "property-based-testing@trailofbits": false,
     "skill-improver@trailofbits": false,
     "testing-handbook-skills@trailofbits": false,
     "slack@claude-plugins-official": true,
     "zls-lsp@zig-skills": true,
-    "clangd-lsp@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": false,
     "skills-janitor@skills-janitor": false,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "ruby-skills": {
@@ -247,5 +249,30 @@
   "theme": "dark",
   "autoCompactEnabled": true,
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "skillOverrides": {
+    "typesafe-ai": "off",
+    "explain-diff-notion": "off",
+    "reverse-engineer-anything": "off",
+    "find-skills": "off",
+    "setup-pre-commit": "off",
+    "skill-creator": "off",
+    "scaffold-exercises": "off",
+    "deep-research": "off",
+    "prototype": "off",
+    "zig-interop": "off",
+    "migrate-to-shoehorn": "off",
+    "connascence": "off",
+    "verify-this": "off",
+    "zig-async-skill": "off",
+    "diagnosing-bugs": "off",
+    "grilling": "off",
+    "create-tasks": "off",
+    "tdd": "off",
+    "create-prd": "off",
+    "show-me": "off",
+    "weekly-review": "off",
+    "what-did-i-get-done": "off",
+    "prune-tests": "off"
+  }
 }
