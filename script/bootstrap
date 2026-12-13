@@ -214,6 +214,18 @@ install_larger_paths () {
   python3 "$DOTFILES_ROOT/script/migrate-agent-skills" --root "$DOTFILES_ROOT"
   # Every agent reads the same style guide, named by path in .agents/AGENTS.md.
   link_file "$DOTFILES_ROOT/.agents/style-guide.md" "$HOME/.agents/style-guide.md"
+  # Remove the per-agent style guide links that pointed at the old copies.
+  # Only links into this repo's old paths go; a real file or other link stays.
+  for legacy_style_guide in "$HOME/.claude/style-guide.md" "$HOME/.codex/style-guide.md"; do
+    if [ -L "$legacy_style_guide" ]; then
+      case "$(readlink "$legacy_style_guide")" in
+        */claude/config/style-guide.md|*/codex/config/style-guide.md)
+          unlink "$legacy_style_guide"
+          success "removed old link $legacy_style_guide"
+          ;;
+      esac
+    fi
+  done
 
   # Codex config — keep runtime state under ~/.codex and share the checked-in
   # guidance and canonical skills with Claude.
