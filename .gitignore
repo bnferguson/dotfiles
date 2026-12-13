@@ -23,13 +23,13 @@ __pycache__/
 # Codex refreshes its bundled system skills independently of user installs.
 /codex/config/skills/.system
 
-# Omarchy installs and updates these skills on each machine.
+# Omarchy links its skills into every agent's skills directory on update.
+# script/migrate-agent-directories removes them; these keep any that appear
+# between runs out of Git.
 /.agents/skills/diagnose-crash
-/.agents/skills/omarchy
-/.agents/skills/omarchy-app
+/.agents/skills/omarchy*
 /*/config/skills/diagnose-crash
-/*/config/skills/omarchy
-/*/config/skills/omarchy-app
+/*/config/skills/omarchy*
 
 # pi extensions — npm deps for the lsp extension (vscode-jsonrpc), installed
 # per-machine by pi/install.sh

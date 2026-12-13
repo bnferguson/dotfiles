@@ -14,6 +14,7 @@ SCRIPT = Path(__file__).with_name("migrate-agent-directories")
 module = runpy.run_path(str(SCRIPT))
 migrate, ROOTS = module["migrate"], module["ROOTS"]
 skills_only = module["skills_only"]
+prune_vendor_skills = module["prune_vendor_skills"]
 
 
 class MigrationTest(unittest.TestCase):
@@ -437,6 +438,25 @@ class MigrationTest(unittest.TestCase):
         self.assertFalse((self.home / ".claude/skills").is_symlink())
         self.assertEqual(list(self.root.iterdir()), [])
         self.assertFalse((self.home / ".local").exists())
+
+    def test_vendor_skill_links_are_pruned_and_own_skills_kept(self):
+        vendor = Path(self.temp.name) / "omarchy/default/agents/skills"
+        self.put(vendor / "omarchy/SKILL.md")
+        self.put(vendor / "omarchy-make-game/SKILL.md")
+        shared = self.root / ".agents/skills"
+        native = self.root / "claude/config/skills"
+        self.put(shared / "mine/SKILL.md")
+        native.mkdir(parents=True)
+        (native / "omarchy").symlink_to(vendor / "omarchy")
+        (native / "mine").symlink_to(shared / "mine")
+        # A shared link that chains through the native one still counts.
+        (shared / "omarchy").symlink_to(os.path.relpath(native / "omarchy", shared))
+        (shared / "omarchy-make-game").symlink_to(vendor / "omarchy-make-game")
+        prune_vendor_skills(self.root, [vendor.parent.parent.parent.resolve()])
+        for path in (native / "omarchy", shared / "omarchy", shared / "omarchy-make-game"):
+            self.assertFalse(path.is_symlink(), path)
+        self.assertTrue((native / "mine/SKILL.md").is_file())
+        self.assertTrue((vendor / "omarchy/SKILL.md").is_file())
 
     def test_cli_uses_only_fixture_paths(self):
         result = subprocess.run([str(SCRIPT), "--root", str(self.root), "--home", str(self.home)],

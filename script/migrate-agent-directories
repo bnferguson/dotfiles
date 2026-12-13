@@ -95,6 +95,37 @@ AGENTS = ("claude", "codex", "pi")
 GENERATED = {"synced", ".trash", ".system"}
 
 
+def vendor_roots(home):
+    """Install trees whose skills we keep out of agent discovery.
+
+    Omarchy's update migrations link its bundled skills into every agent's
+    skills directory, and those directories are this repo. They would load in
+    every session, so each run removes the links again.
+    """
+    roots = {Path("/usr/share/omarchy"), home / ".local/share/omarchy"}
+    if os.environ.get("OMARCHY_PATH"):
+        roots.add(Path(os.environ["OMARCHY_PATH"]))
+    return [Path(os.path.realpath(r)) for r in roots]
+
+
+def prune_vendor_skills(root, vendors):
+    """Remove skill links that resolve into a vendor tree. Only links go."""
+    directories = [root / ".agents/skills"] + [root / a / "config/skills" for a in AGENTS]
+    # Resolve every link before removing any: one link may chain through another.
+    doomed = []
+    for directory in directories:
+        if not directory.is_dir():
+            continue
+        for entry in directory.iterdir():
+            if not entry.is_symlink():
+                continue
+            target = Path(os.path.realpath(entry))
+            if any(target == v or target.is_relative_to(v) for v in vendors):
+                doomed.append(entry)
+    for entry in doomed:
+        entry.unlink()
+
+
 def exceptions(root):
     manifest = root / ".agents/agent-specific-skills.json"
     if not present(manifest):
@@ -245,6 +276,7 @@ def migrate(root, home):
     shared = root / ".agents/skills"
     directory_path(shared, root)
     validate_tree(shared)
+    prune_vendor_skills(root, vendor_roots(home))
     preflight_skills(plans, shared, excluded)
 
     backup = None
@@ -294,6 +326,7 @@ def skills_only(root, home):
         directory_path(native, root)
         validate_tree(native)
         plans.append((None, native, False))
+    prune_vendor_skills(root, vendor_roots(home))
     preflight_skills(plans, shared, excluded)
     backup = consolidate(root, shared, excluded, state, None)
     claude_aliases(root, shared)
