@@ -43,7 +43,6 @@ Other conventions:
 
 ## Key Architecture Details
 
-- `$ZSH` is set to `~/.dotfiles` (the repo root) — all `*.zsh` loading is relative to this
 - `$PROJECTS` is `~/dev` — the `c` function tab-completes into project dirs there
 - Git author config lives in `git/gitconfig.local.symlink` (created by bootstrap, gitignored)
 - jj user config lives in `~/.config/jj/conf.d/local.toml` (created by bootstrap from template)
@@ -56,7 +55,6 @@ Other conventions:
 - Claude, Codex, and Pi writable settings are real local files. `script/install` runs `script/sync-agent-settings` before agent updates. Edit the tracked settings files to share preferences. The sync preserves local-only keys and list additions, and records prior shared values under `${XDG_STATE_HOME:-~/.local/state}/dotfiles/agent-settings/` to handle removals. Private Claude managed settings remain in the private overlay.
 - Pi's other config files and extensions are linked individually, while native skills use a directory link. Sessions, caches, and installed packages remain outside the repo — see `pi/config/`
 - pi extensions live in `pi/config/extensions/` and are symlinked per-extension into `~/.pi/agent/extensions/`. Pi loads the direct LSP client and the other linked extensions automatically. See `pi/README.md`.
-- The `script/install` script supports macOS (brew), Arch (pacman), and Ubuntu (apt) with graceful fallbacks
 
 ## Private Overlay
 
@@ -75,9 +73,7 @@ Bootstrap uses **relative symlinks** (via perl `File::Spec->abs2rel`) so they wo
 ## Things to Watch Out For
 
 - `zsh/zshrc.symlink` ends with a Codex installer PATH block that was added outside the dotfiles pattern. Put PATH changes in a topic's `path.zsh` instead of appending to `zshrc.symlink`.
-- The `.cache/` directory holds generated files (like kubectl completions) — these are gitignored
 - BTT presets are not auto-synced; manual export/import is required after changes
 - Rex.app settings are in the same boat: they live in the `com.superlogical.rex` defaults domain, not `init.lua`. Run `macos/rex/export` after changing them in the app. The export skips per-machine keys (window frames, focus history, server routes) via `EXCLUDED_KEYS` in `macos/rex/rexprefs.py`. Custom themes are decoded into `themes.json` so diffs stay readable.
 - BTT preset arrow-key bindings store an implicit Fn modifier (`BTTShortcutModifierKeys: 10354688` = Hyper+Fn) because Apple keyboards attach Fn to arrow keys at the hardware level. When documenting those shortcuts, write them as `Hyper+Up` etc. — not `Fn+Hyper+Up`.
-- `nvim/lazy-lock.json` tracks neovim plugin versions — changes here are from plugin updates
 - Zed extensions are synced declaratively via `auto_install_extensions` in `zed/settings.json` — add new registry extensions there so other machines pick them up (Zed doesn't write back to this list).
