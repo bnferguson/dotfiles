@@ -206,19 +206,19 @@ install_larger_paths () {
   # Writable agent settings are applied by script/install after uv is available.
   link_file "$DOTFILES_ROOT/claude/config/statusline.sh" "$HOME/.claude/statusline.sh"
   link_file "$DOTFILES_ROOT/claude/config/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-  link_file "$DOTFILES_ROOT/claude/config/style-guide.md" "$HOME/.claude/style-guide.md"
   link_file "$DOTFILES_ROOT/claude/config/agents" "$HOME/.claude/agents"
   link_file "$DOTFILES_ROOT/claude/config/hooks" "$HOME/.claude/hooks"
 
   # Link the whole canonical directory so future global skills installs write
   # into dotfiles. Merge existing installs and back up originals first.
   python3 "$DOTFILES_ROOT/script/migrate-agent-skills" --root "$DOTFILES_ROOT"
+  # Every agent reads the same style guide, named by path in .agents/AGENTS.md.
+  link_file "$DOTFILES_ROOT/.agents/style-guide.md" "$HOME/.agents/style-guide.md"
 
   # Codex config — keep runtime state under ~/.codex and share the checked-in
   # guidance and canonical skills with Claude.
   mkdir -p "$HOME/.codex"
   link_file "$DOTFILES_ROOT/codex/config/AGENTS.md" "$HOME/.codex/AGENTS.md"
-  link_file "$DOTFILES_ROOT/codex/config/style-guide.md" "$HOME/.codex/style-guide.md"
   link_file "$DOTFILES_ROOT/codex/config/hooks.json" "$HOME/.codex/hooks.json"
   link_file "$DOTFILES_ROOT/codex/config/hooks" "$HOME/.codex/hooks"
   link_file "$DOTFILES_ROOT/codex/config/agents" "$HOME/.codex/agents"
@@ -249,6 +249,7 @@ install_larger_paths () {
   # pi coding agent config — symlink individual files to preserve
   # ~/.pi/agent session data, caches, and installed packages.
   mkdir -p "$HOME/.pi/agent"
+  link_file "$DOTFILES_ROOT/pi/config/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
   link_file "$DOTFILES_ROOT/pi/config/models.json" "$HOME/.pi/agent/models.json"
   link_file "$DOTFILES_ROOT/pi/config/mcp.json" "$HOME/.pi/agent/mcp.json"
   # pi extensions — linked per-extension, not as a whole directory, so that
