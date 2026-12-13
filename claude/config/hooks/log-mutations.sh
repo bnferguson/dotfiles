@@ -2,8 +2,9 @@
 # PostToolUse hook: log file mutations to JSONL for audit trail
 # Logs Write, Edit, and Bash commands that modify files
 
-TOOL=$(jq -r '.tool_name')
-SESSION=${CLAUDE_SESSION_ID:-unknown}
+INPUT=$(cat)
+TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name')
+SESSION=$(printf '%s' "$INPUT" | jq -r '.session_id // "unknown"')
 TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 LOG_DIR="$HOME/.claude/audit"
 LOG_FILE="$LOG_DIR/mutations.jsonl"
@@ -12,7 +13,7 @@ mkdir -p "$LOG_DIR"
 
 case "$TOOL" in
   Write|Edit)
-    FILE_PATH=$(jq -r '.tool_input.file_path // .tool_input.path // "unknown"')
+    FILE_PATH=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // .tool_input.path // "unknown"')
     jq -nc \
       --arg ts "$TIMESTAMP" \
       --arg session "$SESSION" \
@@ -22,7 +23,7 @@ case "$TOOL" in
       >> "$LOG_FILE"
     ;;
   Bash)
-    CMD=$(jq -r '.tool_input.command')
+    CMD=$(printf '%s' "$INPUT" | jq -r '.tool_input.command')
     # Only log commands that look like they modify files
     if echo "$CMD" | grep -qiE '(>|>>|mv |cp |mkdir |touch |chmod |chown |ln |install |tee )'; then
       jq -nc \

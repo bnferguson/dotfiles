@@ -23,21 +23,6 @@
         "matcher": "Bash"
       }
     ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "command": "bash ~/.codex/hooks/block-dangerous-commands.sh",
-            "type": "command"
-          },
-          {
-            "command": "bash ~/.codex/hooks/enforce-package-manager.sh",
-            "type": "command"
-          }
-        ],
-        "matcher": "Bash"
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [

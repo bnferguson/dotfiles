@@ -2,8 +2,9 @@
 # PreToolUse hook: enforce the correct package manager for the project
 # Detects lockfiles and blocks the wrong manager
 
-CMD=$(jq -r '.tool_input.command')
-CWD=$(jq -r '.cwd // empty')
+INPUT=$(cat)
+CMD=$(printf '%s' "$INPUT" | jq -r '.tool_input.command')
+CWD=$(printf '%s' "$INPUT" | jq -r '.cwd // empty')
 DIR="${CWD:-$(pwd)}"
 
 # Walk up to find the project root with a lockfile
