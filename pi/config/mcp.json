@@ -32,6 +32,13 @@
       ],
       "exposure": "codemode",
       "description": "Search Terraform Registry provider and module documentation; does not run local Terraform plans or applies."
+    },
+    "rubydex": {
+      "type": "stdio",
+      "command": "~/.dotfiles/bin/rubydex-mcp",
+      "args": [],
+      "exposure": "codemode",
+      "description": "Semantic Ruby code index: look up declarations, ancestors, descendants and constant references by name in the session's Ruby project and its gems."
     }
   }
 }
