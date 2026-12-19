@@ -158,9 +158,8 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": false,
+    "ruby-lsp@claude-plugins-official": true,
     "ruby-skills@ruby-skills": true,
-    "ruby-lsp@ruby-skills": true,
     "gh-cli@trailofbits": true,
     "ask-questions-if-underspecified@trailofbits": false,
     "differential-review@trailofbits": false,
@@ -179,7 +178,7 @@
     "ruby-skills": {
       "source": {
         "source": "github",
-        "repo": "bnferguson/ruby-skills"
+        "repo": "st0012/ruby-skills"
       }
     },
     "trailofbits": {
