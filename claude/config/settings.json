@@ -160,6 +160,7 @@
     "typescript-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": false,
     "ruby-skills@ruby-skills": true,
+    "ruby-lsp@ruby-skills": true,
     "gh-cli@trailofbits": true,
     "ask-questions-if-underspecified@trailofbits": false,
     "differential-review@trailofbits": false,
