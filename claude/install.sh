@@ -27,3 +27,11 @@ else
   echo "  Claude Code already installed, updating..."
   "$claude_bin" update
 fi
+
+# User-scope MCP servers live in ~/.claude.json, which Claude also writes
+# runtime state to, so it isn't linked from here. Register them instead.
+# Removing first makes the add idempotent and picks up command changes.
+echo "  Registering the rubydex MCP server..."
+"$claude_bin" mcp remove rubydex -s user >/dev/null 2>&1 || true
+# Single quotes keep ${HOME} literal; Claude expands it at launch.
+"$claude_bin" mcp add -s user rubydex -- '${HOME}/.dotfiles/bin/rubydex-mcp' >/dev/null

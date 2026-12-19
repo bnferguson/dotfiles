@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Run the rubydex MCP server for the current directory.
+#
+# The gem's `rdx` stub runs whichever `ruby` comes first on PATH. Inside a
+# project, that is the project's Ruby from .tool-versions, which can't see a
+# gem installed under the global Ruby. Naming ruby@4 here makes mise put the
+# global Ruby first. Keep the major in step with mise/config.toml.
+#
+# Per-project excludes go in a rubydex.toml at the workspace root.
+
+# rubydex 0.4.4 asks Bundler for the workspace's lockfile. With no Gemfile,
+# Bundler raises, the indexer thread dies and every tool answers "still
+# indexing" forever. A lockfile path that doesn't exist makes Bundler return
+# nil, so rubydex skips dependencies and indexes the workspace.
+if [ -z "$BUNDLE_GEMFILE" ] && [ ! -f Gemfile ] && [ ! -f gems.rb ]; then
+  export BUNDLE_LOCKFILE=/nonexistent/rubydex-no-gemfile.lock
+fi
+
+exec mise x ruby@4 gem:rubydex@latest -- rdx mcp "$@"
