@@ -7,13 +7,36 @@
 # gem installed under the global Ruby. Naming ruby@4 here makes mise put the
 # global Ruby first. Keep the major in step with mise/config.toml.
 #
-# Per-project excludes go in a rubydex.toml at the workspace root.
+# Per-project excludes go in a rubydex.toml at the workspace root. When the
+# Gemfile isn't at the root (a monorepo), name it in that file with a comment,
+# since rubydex rejects settings it doesn't know:
+#
+#   # rubydex-mcp gemfile: backend/Gemfile
 
-# rubydex 0.4.4 asks Bundler for the workspace's lockfile. With no Gemfile,
-# Bundler raises, the indexer thread dies and every tool answers "still
-# indexing" forever. A lockfile path that doesn't exist makes Bundler return
-# nil, so rubydex skips dependencies and indexes the workspace.
-if [ -z "$BUNDLE_GEMFILE" ] && [ ! -f Gemfile ] && [ ! -f gems.rb ]; then
+gemfile=$BUNDLE_GEMFILE
+if [ -z "$gemfile" ]; then
+  if [ -f Gemfile ]; then
+    gemfile=$PWD/Gemfile
+  elif [ -f gems.rb ]; then
+    gemfile=$PWD/gems.rb
+  elif [ -f rubydex.toml ]; then
+    named=$(sed -n 's/^# rubydex-mcp gemfile: *//p' rubydex.toml | head -n 1)
+    [ -n "$named" ] && [ -f "$named" ] && gemfile=$PWD/$named
+  fi
+fi
+
+if [ -n "$gemfile" ]; then
+  export BUNDLE_GEMFILE="$gemfile"
+  # rubydex finds each locked gem through RubyGems. The gems were installed by
+  # the project's Ruby, so add that Ruby's gem paths for Ruby 4 to search.
+  # Reading gemspecs and source works across Ruby versions.
+  project_gem_path=$(cd "$(dirname "$gemfile")" && mise x -- ruby -e 'print Gem.path.join(":")' 2>/dev/null)
+  [ -n "$project_gem_path" ] && export GEM_PATH="$project_gem_path${GEM_PATH:+:$GEM_PATH}"
+else
+  # rubydex 0.4.4 asks Bundler for the workspace's lockfile. With no Gemfile,
+  # Bundler raises, the indexer thread dies and every tool answers "still
+  # indexing" forever. A lockfile path that doesn't exist makes Bundler return
+  # nil, so rubydex skips dependencies and indexes the workspace.
   export BUNDLE_LOCKFILE=/nonexistent/rubydex-no-gemfile.lock
 fi
 
